@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import {
   ChevronRight, TrendingUp, Sparkles, Star, Bookmark, Mic,
@@ -14,13 +15,20 @@ interface HomeScreenProps {
 }
 
 export default function HomeScreen({greeting, darkMode, onNavigate}: HomeScreenProps) {
+  const [bookmarks, setBookmarks] = useState<Record<string, boolean>>(
+    () => Object.fromEntries(RECOMMENDED.map(r => [r.name, r.bookmarked]))
+  );
+  const toggleBookmark = (name: string) =>
+    setBookmarks(b => ({...b, [name]: !b[name]}));
+
   return (
     <motion.div key="sc-home" className="space-y-4" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.3,delay:.05}}>
 
       {/* Stats row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {STATS.map(({label,value,sub,icon:Icon,color,bg,border}) => (
-          <div key={label} className={`${bg} border ${border} rounded-2xl p-4 cursor-pointer stat-card`}
+          <div key={label} onClick={() => onNavigate(label==="Eligible Schemes" ? "matching" : "myapps")}
+            className={`${bg} border ${border} rounded-2xl p-4 cursor-pointer stat-card`}
             style={{boxShadow:"0 2px 12px rgba(0,0,0,0.04)"}}>
             <div className="flex items-center justify-between mb-2">
               <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center shadow-sm"><Icon size={16} className={color}/></div>
@@ -40,11 +48,12 @@ export default function HomeScreen({greeting, darkMode, onNavigate}: HomeScreenP
             <h2 className="text-sm font-semibold text-[#1a2332]">Explore by Category</h2>
             <p className="text-[11px] text-gray-400 mt-0.5">Find schemes tailored to your needs</p>
           </div>
-          <button className="text-xs text-[#2E7D32] font-medium hover:underline flex items-center gap-0.5">View All<ChevronRight size={12}/></button>
+          <button onClick={() => onNavigate("matching")} className="text-xs text-[#2E7D32] font-medium hover:underline flex items-center gap-0.5">View All<ChevronRight size={12}/></button>
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-9 gap-2 md:gap-2.5">
           {CATS.map(({icon:Icon,label,color,bg,border,count,grad}) => (
-            <button key={label} className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl border ${border} ${bg} cat-card`}
+            <button key={label} onClick={() => onNavigate("matching")}
+              className={`flex flex-col items-center gap-1.5 p-2.5 rounded-2xl border ${border} ${bg} cat-card`}
               style={{boxShadow:"0 1px 8px rgba(0,0,0,0.04)"}}>
               <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${grad} flex items-center justify-center shadow-md`}>
                 <Icon size={17} className="text-white"/>
@@ -84,7 +93,7 @@ export default function HomeScreen({greeting, darkMode, onNavigate}: HomeScreenP
               <p className="text-[11px] text-gray-400">Based on your profile · Ramesh Kumar, Farmer, Thanjavur</p>
             </div>
           </div>
-          <button className="text-xs text-[#2E7D32] font-medium hover:underline flex items-center gap-0.5">See All<ChevronRight size={12}/></button>
+          <button onClick={() => onNavigate("matching")} className="text-xs text-[#2E7D32] font-medium hover:underline flex items-center gap-0.5">See All<ChevronRight size={12}/></button>
         </div>
         <div className="space-y-3">
           {RECOMMENDED.map((r,i) => (
@@ -115,8 +124,9 @@ export default function HomeScreen({greeting, darkMode, onNavigate}: HomeScreenP
                   style={{background:"#2E7D32",boxShadow:"0 3px 10px rgba(46,125,50,0.3)"}}>
                   Apply →
                 </button>
-                <button className={`p-1.5 rounded-xl border flex items-center justify-center transition-colors hover:bg-gray-50 ${r.bookmarked?"border-amber-200 text-amber-500":"border-gray-200 text-gray-400"}`}>
-                  <Bookmark size={13} fill={r.bookmarked?"#f59e0b":"none"}/>
+                <button onClick={() => toggleBookmark(r.name)}
+                  className={`p-1.5 rounded-xl border flex items-center justify-center transition-colors hover:bg-gray-50 ${bookmarks[r.name]?"border-amber-200 text-amber-500":"border-gray-200 text-gray-400"}`}>
+                  <Bookmark size={13} fill={bookmarks[r.name]?"#f59e0b":"none"}/>
                 </button>
               </div>
             </div>

@@ -1,21 +1,17 @@
 import { AnimatePresence, motion } from "motion/react";
 import { X, BadgeCheck } from "lucide-react";
-import type { ElementType } from "react";
-
-interface NavItem {
-  icon: ElementType;
-  label: string;
-  active?: boolean;
-  badge?: number;
-}
+import type { NavItem } from "../../constants/navigation";
+import type { Screen } from "../../types/index";
 
 interface MobileDrawerProps {
   open: boolean;
   onClose: () => void;
   NAV_ITEMS: NavItem[];
+  currentScreen: Screen;
+  onNavigate: (screen: Screen) => void;
 }
 
-export default function MobileDrawer({open, onClose, NAV_ITEMS}: MobileDrawerProps) {
+export default function MobileDrawer({open, onClose, NAV_ITEMS, currentScreen, onNavigate}: MobileDrawerProps) {
   return (
     <AnimatePresence>
       {open && (
@@ -32,10 +28,10 @@ export default function MobileDrawer({open, onClose, NAV_ITEMS}: MobileDrawerPro
               </div>
             </div>
             <div className="flex-1 overflow-y-auto hide-scroll py-3 px-2 space-y-0.5">
-              {NAV_ITEMS.map(({icon:Icon, label, active, badge}) => (
-                <button key={label} onClick={onClose}
+              {NAV_ITEMS.map(({icon:Icon, label, badge, screen}) => (
+                <button key={label} onClick={() => { if (screen) onNavigate(screen); onClose(); }}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all nav-pill
-                    ${active?"bg-white text-[#2E7D32] active-nav":"text-green-100 hover:bg-white/10"}`}>
+                    ${screen && screen===currentScreen?"bg-white text-[#2E7D32] active-nav":"text-green-100 hover:bg-white/10"}`}>
                   <div className="relative flex-shrink-0"><Icon size={18}/>
                     {badge && <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 text-white text-[9px] rounded-full flex items-center justify-center">{badge}</span>}
                   </div>

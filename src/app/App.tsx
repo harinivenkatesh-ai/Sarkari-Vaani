@@ -98,6 +98,8 @@ export default function App() {
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         NAV_ITEMS={NAV_ITEMS}
+        currentScreen={screen}
+        onNavigate={go}
       />
 
       <Sidebar
@@ -106,6 +108,8 @@ export default function App() {
         darkMode={ui.darkMode}
         onDarkModeToggle={() => ui.setDarkMode(!ui.darkMode)}
         NAV_ITEMS={NAV_ITEMS}
+        currentScreen={screen}
+        onNavigate={go}
       />
 
       {/* Main content */}

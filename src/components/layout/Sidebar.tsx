@@ -1,12 +1,6 @@
 import { X, Menu, Sun, Moon, Settings, BadgeCheck } from "lucide-react";
-import type { ElementType } from "react";
-
-interface NavItem {
-  icon: ElementType;
-  label: string;
-  active?: boolean;
-  badge?: number;
-}
+import type { NavItem } from "../../constants/navigation";
+import type { Screen } from "../../types/index";
 
 interface SidebarProps {
   open: boolean;
@@ -14,9 +8,11 @@ interface SidebarProps {
   darkMode: boolean;
   onDarkModeToggle: () => void;
   NAV_ITEMS: NavItem[];
+  currentScreen: Screen;
+  onNavigate: (screen: Screen) => void;
 }
 
-export default function Sidebar({open, onToggle, darkMode, onDarkModeToggle, NAV_ITEMS}: SidebarProps) {
+export default function Sidebar({open, onToggle, darkMode, onDarkModeToggle, NAV_ITEMS, currentScreen, onNavigate}: SidebarProps) {
   return (
     <aside className={`hidden md:flex flex-col flex-shrink-0 h-full transition-all duration-300 ${open?"w-60":"w-16"}`}
       style={{background:`linear-gradient(160deg,${darkMode?"#052e16":"#1b5e20"} 0%,${darkMode?"#14532d":"#2E7D32"} 50%,${darkMode?"#166534":"#388e3c"} 100%)`,boxShadow:"4px 0 24px rgba(0,0,0,0.15)"}}>
@@ -37,10 +33,11 @@ export default function Sidebar({open, onToggle, darkMode, onDarkModeToggle, NAV
 
       {/* Nav items */}
       <nav className="flex-1 overflow-y-auto hide-scroll py-3 px-2 space-y-0.5">
-        {NAV_ITEMS.slice(0,7).map(({icon:Icon, label, active, badge}) => (
+        {NAV_ITEMS.slice(0,7).map(({icon:Icon, label, badge, screen}) => (
           <button key={label}
+            onClick={() => { if (screen) onNavigate(screen); }}
             className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all nav-pill
-              ${active?"bg-white text-[#2E7D32] shadow-md active-nav":"text-green-100 hover:bg-white/10 hover:text-white"}`}>
+              ${screen && screen===currentScreen?"bg-white text-[#2E7D32] shadow-md active-nav":"text-green-100 hover:bg-white/10 hover:text-white"}`}>
             <div className="relative flex-shrink-0">
               <Icon size={18}/>
               {badge && <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 text-white text-[9px] rounded-full flex items-center justify-center font-bold">{badge}</span>}
