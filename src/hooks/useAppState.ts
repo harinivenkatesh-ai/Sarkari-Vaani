@@ -18,7 +18,7 @@ export function useAppState(
   useEffect(() => {
     async function loadSchemes() {
       try {
-        const data = await matchSchemes("*");
+        const data = await matchSchemes("farmer");
         setMatchedSchemes(data);
       } catch (err) {
         console.error(err);

@@ -1,8 +1,12 @@
 packages:
   - '.'
+# Include the local dev platform (win32) alongside the Linux deploy target so
+# `pnpm install` fetches the correct native binaries (esbuild/rollup) on Windows.
 supportedArchitectures:
   os:
     - linux
+    - win32
+    - current
   cpu:
     - x64
     - arm64

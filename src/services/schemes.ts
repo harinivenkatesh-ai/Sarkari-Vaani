@@ -59,20 +59,31 @@ const MOCK_SCHEMES: Scheme[] = [
 export async function getAllSchemes(): Promise<Scheme[]> {
   if (!supabase) return MOCK_SCHEMES;
   const { data, error } = await supabase.from("schemes").select("*").order("name");
-  if (error) throw error;
-  return data ?? [];
+  if (error) {
+    console.warn("[schemes] getAllSchemes failed, using mock data:", error.message);
+    return MOCK_SCHEMES;
+  }
+  return data && data.length > 0 ? data : MOCK_SCHEMES;
 }
 
 export async function getSchemesByCategory(category: string): Promise<Scheme[]> {
-  if (!supabase) return MOCK_SCHEMES.filter(s => s.category === category);
+  const fallback = MOCK_SCHEMES.filter(s => s.category === category);
+  if (!supabase) return fallback;
   const { data, error } = await supabase.from("schemes").select("*").eq("category", category).order("name");
-  if (error) throw error;
-  return data ?? [];
+  if (error) {
+    console.warn("[schemes] getSchemesByCategory failed, using mock data:", error.message);
+    return fallback;
+  }
+  return data && data.length > 0 ? data : fallback;
 }
 
 export async function matchSchemes(category: string): Promise<Scheme[]> {
-  if (!supabase) return MOCK_SCHEMES.filter(s => s.category === category);
+  const fallback = MOCK_SCHEMES.filter(s => s.category === category);
+  if (!supabase) return fallback;
   const { data, error } = await supabase.from("schemes").select("*").eq("category", category);
-  if (error) throw error;
-  return data ?? [];
+  if (error) {
+    console.warn("[schemes] matchSchemes failed, using mock data:", error.message);
+    return fallback;
+  }
+  return data && data.length > 0 ? data : fallback;
 }
