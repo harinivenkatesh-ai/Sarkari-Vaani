@@ -271,7 +271,7 @@ export default function App() {
   useEffect(() => {
     async function loadSchemes() {
       try {
-        const data = await matchSchemes("farmer");
+        const data = await matchSchemes("*");
         setSchemes(data);
         setMatchedSchemes(data);
       } catch (err) {
